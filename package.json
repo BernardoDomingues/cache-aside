@@ -1,0 +1,37 @@
+{
+  "name": "cache-aside-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API RESTful com Cache Aside — laboratório de performance (TP Arquitetura de Software)",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "migrate": "tsx src/scripts/migrate.ts",
+    "seed": "tsx src/scripts/seed.ts",
+    "db:create": "tsx src/scripts/create-db.ts",
+    "db:init": "npm run db:create && npm run migrate && npm run seed",
+    "typecheck": "tsc --noEmit",
+    "k6:ab:on": "./bin/k6 run -e CACHE=on k6/ab.js",
+    "k6:ab:off": "./bin/k6 run -e CACHE=off k6/ab.js",
+    "k6:stampede:off": "./bin/k6 run -e SF=off k6/stampede.js",
+    "k6:stampede:on": "./bin/k6 run -e SF=on k6/stampede.js",
+    "k6:staleness:invalidate": "./bin/k6 run -e MODE=invalidate k6/staleness.js",
+    "k6:staleness:ttl": "./bin/k6 run -e MODE=ttl k6/staleness.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "ioredis": "^5.11.0",
+    "pg": "^8.21.0",
+    "prom-client": "^15.1.3",
+    "tsx": "^4.22.3"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.9.1",
+    "@types/pg": "^8.20.0",
+    "typescript": "^6.0.3"
+  }
+}
